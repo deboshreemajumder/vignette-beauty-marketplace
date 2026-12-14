@@ -126,14 +126,16 @@ node --test backend/gallery.test.mjs
 
 The order suite uses a test double. The catalogue suite reads the configured database through a temporary loopback server. The gallery suite checks variant isolation, shared images and deduplication. Use a separate, disposable database with synthetic addresses for browser checkout and concurrency testing.
 
+These results were recorded in a fresh clone of the portfolio edition using generated placeholders and a separate MySQL instance with synthetic data.
+
 | Verification | Recorded result |
 | --- | --- |
 | Automated suites | 8 tests passed, including a fresh placeholder installation |
-| Desktop and mobile Edge emulation | 50 category pages, 352 variant checks and 786 gallery states passed |
-| Asset and link audit | 121 internal URLs checked and 246 local images decoded. No broken links or unexpected browser errors observed. |
+| Desktop and mobile Edge emulation | 50 category pages, 352 variant checks and 790 gallery states passed |
+| Asset and link audit | 121 internal URLs checked and 246 placeholder image URLs verified. No broken links or unexpected browser errors observed. |
 | Isolated database rehearsal | COD, bag persistence, stale prices, insufficient stock, rollback, concurrent purchases and duplicate submissions passed |
 
-The browser results above describe the private local edition. The portfolio edition uses numbered images, so its thumbnails illustrate selection behaviour rather than actual shades or packaging. The three commands above run the automated suites only.
+Numbered images demonstrate gallery selection and thumbnail order. They do not represent actual shades or packaging. The three commands above run the automated suites only.
 
 ## Photography and licensing
 
