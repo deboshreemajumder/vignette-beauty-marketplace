@@ -1,0 +1,20 @@
+.checkout {max-width:1080px;padding:48px 0 80px}
+.checkout h1 {font-size:clamp(40px,5vw,66px)}
+.checkout h2 {font-size:32px}
+.checkout a,#edit-bag {display:inline-block;text-decoration:underline;text-underline-offset:4px;margin-top:24px}
+#review:not([hidden]) {display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:start;margin-top:36px}
+#review aside {grid-column:2;grid-row:1;background:var(--mist);padding:clamp(18px,3vw,36px)}
+#delivery {display:grid;gap:16px;grid-column:1;grid-row:1;align-items:start}
+#delivery label {font-size:14px}
+#delivery input {display:block;width:100%;border:1px solid var(--muted);padding:12px;margin-top:6px;font-size:16px;border-radius:3px}
+#delivery p,#delivery .cta {margin:0}
+#delivery button:disabled {opacity:.6;cursor:wait}
+#order-error:empty {display:none}
+#order-error {padding:12px;background:var(--pale)}
+#summary > div {display:grid;gap:4px;border-bottom:1px solid var(--pale);padding:18px 0;overflow-wrap:anywhere}
+#amount {margin-top:18px;font-size:20px;font-weight:600}
+@media(max-width:700px) {
+  .checkout {padding-top:26px}
+  #review:not([hidden]) {display:flex;flex-direction:column}
+  #review aside,#delivery {width:100%}
+}

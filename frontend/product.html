@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product | vignette</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <link rel="stylesheet" href="css/product.css">
+  <script type="module" src="js/product.js"></script>
+</head>
+<body>
+  <div class="notice">Discover your next beauty obsession</div>
+  <header>
+    <div class="toolbar wrap">
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+      <a class="logo" href="/">vignette</a>
+    </div>
+    <nav id="navigation" aria-label="Main">
+      <a href="/catalogue.html?section=new-in">New In</a>
+    </nav>
+  </header>
+  <main class="listing wrap">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a></nav>
+    <div id="feedback" role="status">Loading product…</div>
+    <div id="detail" hidden>
+      <section aria-label="Product gallery">
+        <div id="photo" class="product-photo">vignette</div>
+        <div id="thumbnails"></div>
+      </section>
+      <section class="information">
+        <div id="brand"></div>
+        <h1></h1>
+        <div id="price"></div>
+        <p id="description"></p>
+        <div id="selection" aria-live="polite" aria-atomic="true">
+          <div id="shade"></div>
+          <div id="size"></div>
+          <div id="stock"></div>
+        </div>
+        <div id="options" role="group" aria-label="Product variants"></div>
+        <button class="cta" id="add-to-bag" disabled aria-describedby="pending">Add to Bag</button>
+        <p id="pending" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

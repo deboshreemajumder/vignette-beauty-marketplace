@@ -1,0 +1,38 @@
+#bag-button {position:relative}
+#bag-button span:not(:empty) {
+  position:absolute;right:-7px;top:0;min-width:17px;padding:0 4px;
+  border-radius:12px;background:var(--plum);color:var(--white);
+  font:600 10px/17px var(--sans);
+}
+#bag {
+  width:min(100%,480px);max-width:100%;height:100dvh;max-height:100dvh;
+  padding:0;margin:0 0 0 auto;background:var(--white);color:var(--plum);
+}
+#bag[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bag-header,.bag-footer,#bag-body {padding:20px clamp(16px,5vw,30px)}
+.bag-header,#bag-total,.bag-pricing,.bag-actions {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bag-header {border-bottom:1px solid var(--pale)}
+.bag-header h2 {font-size:36px}
+.bag-header button {font:300 28px var(--sans);width:38px;height:38px}
+#bag-body {overflow:auto;overscroll-behavior:contain;padding-top:0}
+#bag-message:not(:empty) {margin-top:15px;padding:12px;background:var(--mist);font-size:14px}
+#bag-items > h3 {font:500 32px var(--serif);margin:48px 0 0}
+#bag-items > a,#bag-items > button,.bag-actions button:last-child {text-decoration:underline;text-underline-offset:4px}
+.bag-line {display:grid;grid-template-columns:28% minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--pale);overflow-wrap:anywhere}
+.bag-line .product-photo {align-self:start;font-size:clamp(10px,2vw,13px);letter-spacing:.09em;margin:0}
+.bag-line .product-photo img {height:100%;aspect-ratio:1;object-fit:contain}
+.bag-line a,.bag-line small {display:block;margin-top:4px}
+.bag-pricing {font-size:14px;margin:12px 0;flex-wrap:wrap}
+.bag-actions {justify-content:start;font-size:14px;flex-wrap:wrap}
+.bag-actions button {min-width:36px;height:36px;border:1px solid var(--pale)}
+.bag-actions button:disabled {opacity:.4;cursor:not-allowed}
+.bag-actions button:last-child {margin-left:auto;border:none;font-size:13px}
+.bag-actions span {min-width:20px;text-align:center}
+.bag-footer {background:var(--mist);border-top:1px solid var(--pale);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+#bag-total:empty {display:none}
+#bag-total {font-size:17px;margin-bottom:16px}
+.bag-footer .cta {width:100%;margin:0}
+body:has(#bag[open]) {overflow:hidden}
+#pending:empty {display:none}
+#checkout-link:not([hidden]) {display:block;text-align:center}
+#checkout-link:not([hidden]) + button {background:transparent;color:var(--plum);padding-bottom:0}

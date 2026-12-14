@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | vignette</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script type="module" src="js/checkout.js"></script>
+</head>
+<body>
+  <div class="notice">Discover your next beauty obsession</div>
+  <header>
+    <div class="toolbar wrap">
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+      <a class="logo" href="/">vignette</a>
+    </div>
+    <nav id="navigation" aria-label="Main">
+      <a href="/catalogue.html?section=new-in">New In</a>
+    </nav>
+  </header>
+  <main class="checkout wrap">
+    <h1>Guest checkout</h1>
+    <p id="notice" role="status">Checking your bag…</p>
+    <div id="review" hidden>
+      <aside>
+        <h2>Order summary</h2>
+        <div id="summary"></div>
+        <div id="amount"></div>
+        <button type="button" id="edit-bag">Review bag</button>
+      </aside>
+      <form id="delivery">
+        <h2>Delivery details</h2>
+        <label>Full name<input name="name" autocomplete="name" required maxlength="200"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Mobile number<input name="phone" type="tel" autocomplete="tel" placeholder="+91" required maxlength="20"></label>
+        <label>House number, building and street<input name="address1" autocomplete="address-line1" required maxlength="255"></label>
+        <label>Area or landmark (optional)<input name="address2" autocomplete="address-line2" maxlength="255"></label>
+        <label>City<input name="city" autocomplete="address-level2" required maxlength="100"></label>
+        <label>State or union territory<input name="state" autocomplete="address-level1" required maxlength="100"></label>
+        <label>PIN code<input name="pin" inputmode="numeric" autocomplete="postal-code" required pattern="[1-9][0-9]{5}" maxlength="6"></label>
+        <p>Delivery in India · Simulated Cash on Delivery</p>
+        <small>Demo only. Use sample contact details. No payment or shipment will be made.</small>
+        <p id="order-error" role="alert"></p>
+        <button class="cta" disabled>Place order</button>
+      </form>
+    </div>
+    <a href="/catalogue.html">Continue shopping</a>
+  </main>
+</body>
+</html>

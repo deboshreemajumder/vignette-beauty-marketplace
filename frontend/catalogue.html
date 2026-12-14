@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue | vignette</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <script type="module" src="js/catalogue.js"></script>
+</head>
+<body>
+  <div class="notice">Discover your next beauty obsession</div>
+  <header>
+    <div class="toolbar wrap">
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+      <a class="logo" href="/">vignette</a>
+    </div>
+    <nav id="navigation" aria-label="Main">
+      <a href="/catalogue.html?section=new-in">New In</a>
+    </nav>
+  </header>
+  <main class="listing wrap">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a></nav>
+    <h1>Catalogue</h1>
+    <form id="filters" role="search" aria-label="Search and filter products" hidden>
+      <label>Search
+        <input type="search" name="search" placeholder="Product or brand" maxlength="100">
+      </label>
+      <label>Category
+        <select name="categoryId"><option value="">All categories</option></select>
+      </label>
+      <label>Brand
+        <select name="brandId"><option value="">All brands</option></select>
+      </label>
+      <label>Min price (₹)
+        <input type="number" name="minPrice" min="0" max="99999999.99" step="0.01" inputmode="decimal" placeholder="0">
+      </label>
+      <label>Max price (₹)
+        <input type="number" name="maxPrice" min="0" max="99999999.99" step="0.01" inputmode="decimal" placeholder="Any">
+      </label>
+      <label>Sort by
+        <select name="sort">
+          <option value="">Featured order</option>
+          <option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option>
+        </select>
+      </label>
+      <button type="submit">Apply</button>
+      <a href="/catalogue.html">Clear filters</a>
+    </form>
+    <p role="status">Loading products…</p>
+    <div class="grid" id="cards"></div>
+    <nav class="pages" aria-label="Product pages"></nav>
+  </main>
+</body>
+</html>

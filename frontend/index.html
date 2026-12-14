@@ -1,0 +1,101 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vignette | Beauty, in your own light.</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/catalogue.css">
+  <link rel="stylesheet" href="css/bag.css">
+  <script type="module" src="js/navigation.js"></script>
+  <script defer src="js/home.js"></script>
+</head>
+<body id="top">
+  <!-- Shared outline icons -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 12.4C-2 6 6 0 12 6.3 18 0 26 6 20.3 12.4Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <div class="notice">Discover your next beauty obsession</div>
+  <header>
+    <div class="toolbar wrap">
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+      <button class="search-toggle" popovertarget="search-panel" aria-label="Search and shortcuts"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+      <div id="search-panel" popover>
+        <form role="search" action="/catalogue.html">
+          <input type="search" name="search" maxlength="100" placeholder="Search products, brands..." aria-label="Search products and brands" required autofocus>
+          <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+        </form>
+        <button data-preview="Account">Account</button>
+        <a href="#edit">The Edit</a>
+      </div>
+      <a class="logo" href="#top">vignette</a>
+      <div class="tools">
+        <button id="saved" aria-label="Wishlist"><svg><use href="#heart"/></svg></button>
+      </div>
+    </div>
+    <nav id="navigation" aria-label="Main">
+      <a href="/catalogue.html?section=new-in">New In</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="campaign-title">
+      <div class="copy">
+        <p>THE BEAUTY EDIT</p>
+        <h1 id="campaign-title">Beauty,<br>in your own<br><em>light.</em></h1>
+        <p>Discover a world of makeup and skincare, curated for you.</p>
+        <a href="#edit">EXPLORE THE EDIT</a>
+      </div>
+      <img src="assets/images/campaign_reference.png" width="1086" height="1448"
+           alt="Model with luminous skin and soft peach makeup against lavender" fetchpriority="high">
+    </section>
+    <section class="wrap block" id="categories">
+      <h2>Shop by Category</h2>
+      <div class="grid">
+        <button data-filter="Makeup"><img src="assets/images/makeup.jpg" alt="">Makeup</button>
+        <button data-filter="Skincare"><img src="assets/images/skincare.jpg" alt="">Skincare</button>
+        <button data-filter="Fragrance"><img src="assets/images/fragrance.jpg" alt="">Fragrance</button>
+        <button data-filter="Tools"><img src="assets/images/tools.jpg" alt="">Tools</button>
+      </div>
+    </section>
+    <section id="brands" class="block">
+      <h2>Featured Brands</h2>
+      <div class="grid wrap">
+        <button data-filter="Rare Beauty">Rare Beauty</button>
+        <button data-filter="rhode">rhode</button>
+        <button data-filter="Charlotte Tilbury">Charlotte Tilbury</button>
+        <button data-filter="ILIA">ILIA</button>
+      </div>
+    </section>
+    <section class="block wrap" id="products">
+      <h2 aria-live="polite">Bestsellers</h2>
+      <p>Sample products and prices <button data-filter="Bestsellers" hidden>Show bestsellers</button></p>
+      <div class="grid"></div>
+    </section>
+    <section id="edit">
+      <img src="assets/images/edit.jpg" loading="lazy" alt="Rose blush, shimmer and lip gloss">
+      <div>
+        <h2>The Soft Glam Edit</h2>
+        <p>Pair a sheer skin tint with a wash of rose on the cheeks. Finish with a soft pink lip.</p>
+        <button class="cta" data-filter="The Soft Glam Edit">Shop the Edit <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="block wrap" id="newsletter">
+      <h2>Letters from vignette</h2>
+      <p>Discover new arrivals, beauty rituals and exclusive edits.</p>
+      <form><input type="email" required placeholder="Your email address" aria-label="Email address"><button>Subscribe <svg><use href="#arrow"/></svg></button></form>
+      <small>Preview only. Subscriptions aren’t open yet.</small>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div><a class="logo" href="#top">vignette</a><p>Beauty, in your own light.</p></div>
+      <div><strong>Shop</strong><a href="#categories">Categories</a><a href="#brands">Brands</a><button data-filter="Bestsellers">Bestsellers</button></div>
+      <div><strong>Discover</strong><a href="#edit">The Edit</a><a href="#newsletter">Newsletter</a><a href="#top">Back to top ↑</a></div>
+    </div>
+    <small>© 2026 vignette · Homepage preview</small>
+  </footer>
+  <dialog><h2></h2><p></p><form method="dialog"><button class="cta">Close</button></form></dialog>
+</body>
+</html>
