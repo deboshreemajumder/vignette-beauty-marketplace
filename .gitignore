@@ -147,3 +147,6 @@ id_ed25519*
 *dump*.json
 *snapshot*.json
 *order_items*.json
+
+/dist/
+/.vercel/

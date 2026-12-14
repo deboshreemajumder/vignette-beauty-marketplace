@@ -22,17 +22,20 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/orders', require('./orders'));
 app.use('/api', require('./catalogue'));
 
-// Local development only. Private photos live outside the deployable frontend.
-if (process.env.VIGNETTE_LOCAL_GALLERY === '1') {
-  app.use('/assets/images/phase8', (req, res, next) => {
-    if (req.socket.remoteAddress !== '127.0.0.1' ||
-        !['127.0.0.1', 'localhost'].includes(req.hostname)) return res.sendStatus(404);
-    res.set('Cache-Control', 'private, no-store');
-    next();
-  }, express.static(path.join(__dirname, '..', 'private', 'phase8'), { cacheControl: false }));
+// Vercel serves the built storefront directly. Only local development needs static routes.
+if (require.main === module) {
+  if (process.env.VIGNETTE_LOCAL_GALLERY === '1') {
+    app.use('/assets/images/phase8', (req, res, next) => {
+      if (req.socket.remoteAddress !== '127.0.0.1' ||
+          !['127.0.0.1', 'localhost'].includes(req.hostname)) return res.sendStatus(404);
+      res.set('Cache-Control', 'private, no-store');
+      next();
+    }, express.static(path.join(__dirname, '..', 'private', 'phase8'), { cacheControl: false }));
+  }
+  app.use(express.static(path.join(__dirname, '..', 'frontend')));
+  app.listen(port, '127.0.0.1', () => {
+    console.log(`Vignette is running at http://localhost:${port}/`);
+  });
 }
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
-app.listen(port, '127.0.0.1', () => {
-  console.log(`Vignette is running at http://localhost:${port}/`);
-});
+module.exports = app;
